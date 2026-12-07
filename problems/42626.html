@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>42626 더 맵게 | Algorithm Study</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="nav">
+    <a href="../index.html">← 홈</a>
+    <a href="https://school.programmers.co.kr/learn/courses/30/lessons/42626">프로그래머스 문제</a>
+    <a href="https://github.com/rumblebot-0318/algorithm-study/tree/main/Programmers/Lv2/42626-%EB%8D%94-%EB%A7%B5%EA%B2%8C">GitHub 풀이</a>
+  </div>
+  <section class="hero">
+    <div class="eyebrow">Programmers Lv.2 · Heap</div>
+    <h1>42626. 더 맵게</h1>
+    <p>가장 작은 두 스코빌 지수를 꺼내 섞고, 새 값을 다시 넣는다. 매번 최솟값을 찾아야 하므로 PriorityQueue를 사용한다.</p>
+  </section>
+  <section class="split">
+    <article class="panel">
+      <h2>한 번의 연산</h2>
+      <pre><code>long first = pq.poll();
+long second = pq.poll();
+long mixed = first + second * 2L;
+pq.offer(mixed);</code></pre>
+      <p><code>poll()</code>은 현재 최솟값을 꺼낸다. 두 수를 한 번만 섞은 뒤 새 값을 다시 넣어야 다음 반복에서 그 값도 최솟값 후보가 된다.</p>
+      <h2>손 추적: K = 7</h2>
+      <p>시작: <code>[1, 2, 3, 9, 10, 12]</code></p>
+      <ol>
+        <li><code>1</code>, <code>2</code>를 꺼내 <code>1 + 2×2 = 5</code>를 넣는다. 다음 최솟값은 <code>3</code>.</li>
+        <li><code>3</code>, <code>5</code>를 꺼내 <code>3 + 5×2 = 13</code>을 넣는다. 다음 최솟값은 <code>9</code>.</li>
+        <li><code>9 ≥ 7</code>이므로 종료. 정답은 <code>2</code>회.</li>
+      </ol>
+    </article>
+    <article class="panel">
+      <h2>왜 long?</h2>
+      <p>합성값은 <code>first + second × 2</code>라서 <code>int</code> 범위를 넘어설 수 있다. 원소를 담는 큐와 중간 계산을 모두 <code>long</code>으로 둔다.</p>
+      <pre><code>PriorityQueue&lt;Long&gt; pq = new PriorityQueue&lt;&gt;();
+pq.offer((long) value);
+long mixed = first + second * 2L;</code></pre>
+      <p class="note"><code>2L</code>을 곱해 계산 시작부터 long 연산이 되게 한다. <code>PriorityQueue</code>는 전체 정렬 배열은 아니지만, <code>peek()</code>/<code>poll()</code>로 최솟값을 꺼낼 수 있도록 힙을 유지한다.</p>
+      <h2>종료 조건</h2>
+      <p>최솟값이 <code>K</code> 이상이면 성공이다. 기준 미만인데 원소가 하나만 남으면 더 섞을 수 없어 <code>-1</code>.</p>
+      <p><strong>시간:</strong> <code>O(N log N)</code> · <strong>공간:</strong> <code>O(N)</code></p>
+    </article>
+  </section>
+  <section class="panel">
+    <h2>제출 코드</h2>
+    <pre><code>import java.util.PriorityQueue;
+
+class Solution {
+    public int solution(int[] scoville, int K) {
+        PriorityQueue&lt;Long&gt; pq = new PriorityQueue&lt;&gt;();
+        for (int value : scoville) pq.offer((long) value);
+
+        int count = 0;
+        while (pq.size() &gt;= 2 &amp;&amp; pq.peek() &lt; K) {
+            long first = pq.poll();
+            long second = pq.poll();
+            pq.offer(first + second * 2L);
+            count++;
+        }
+        return !pq.isEmpty() &amp;&amp; pq.peek() &gt;= K ? count : -1;
+    }
+}</code></pre>
+  </section>
+</main>
+</body>
+</html>
