@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="정렬, 이분 탐색, 스택·큐, 그래프 탐색, 그리디, DP 등 알고리즘 유형을 인터랙티브 그림으로 익힙니다.">
+  <title>알고리즘 유형 지도 | Algorithm Study</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .type-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.type-nav a{padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:#101a38}
+    .type-section{margin-top:22px;scroll-margin-top:16px}.type-section h2{margin:0 0 6px}.type-section>p{color:var(--muted);margin-top:0}
+    .definition{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1fr);gap:18px;align-items:center}
+    .definition h3{margin:0 0 8px}.definition ul{padding-left:20px;color:var(--muted)}
+    .demo{padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(7,14,34,.65);min-width:0}
+    .demo-title{font-weight:800;margin:0 0 12px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.controls button,.controls select,.controls input{font:inherit}
+    .vizrow{display:flex;align-items:end;gap:8px;min-height:92px;padding:12px 0}.cell{min-width:38px;padding:8px 6px;text-align:center;border:1px solid var(--line);border-radius:10px;background:#172247;font-weight:800;transition:.2s}.cell.active{border-color:var(--warn);background:#493b1a;color:#fff2c1}.cell.done{border-color:var(--good);background:#10352f}.cell.dim{opacity:.35}.cell small{display:block;color:var(--muted);font-size:.7rem;font-weight:500}
+    .status{min-height:3em;color:var(--muted);margin:8px 0 0}.status strong{color:var(--accent)}.sequence{display:flex;flex-wrap:wrap;gap:7px;align-items:center;min-height:48px}.token{padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:#172247;font-weight:700}.token.front{border-color:var(--accent);box-shadow:0 0 0 2px rgba(125,211,252,.15)}
+    .tree{display:grid;grid-template-columns:repeat(4,minmax(42px,1fr));gap:9px;max-width:330px;margin:12px auto}.node{padding:9px 4px;text-align:center;border:1px solid var(--line);border-radius:50%;background:#172247}.node.visited{background:#104237;border-color:var(--good)}.node.current{background:#503b12;border-color:var(--warn)}
+    .graph-svg{display:block;width:100%;max-width:430px;height:auto;margin:10px auto}.graph-edge{stroke:#52638c;stroke-width:3}.graph-node{fill:#172247;stroke:#6f82b2;stroke-width:2}.graph-node.visited{fill:#104237;stroke:#34d399}.graph-node.current{fill:#503b12;stroke:#fbbf24;stroke-width:4}.graph-label{fill:#eef3ff;font:700 15px system-ui;text-anchor:middle;dominant-baseline:central}
+    .formula{font-size:1.02rem;font-weight:800;color:var(--accent)}.table-scroll{overflow:auto}.dp-table{border-collapse:collapse;width:100%;text-align:center}.dp-table th,.dp-table td{border:1px solid var(--line);padding:7px;min-width:38px}.dp-table td.filled{background:#123c38;color:#d9fff2;font-weight:800}.callout{margin-top:14px}
+    @media(max-width:720px){.definition{grid-template-columns:1fr}.wrap{padding:20px 14px 48px}.demo{padding:12px}.cell{min-width:32px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="nav"><a href="index.html">← 알고리즘 노트 홈</a><a href="problems/17685.html">자동완성 접두어 시각화 →</a></div>
+  <section class="hero">
+    <div class="eyebrow">Interactive Algorithm Map</div>
+    <h1>알고리즘 유형을 그림으로 익히기</h1>
+    <p>유형의 핵심 아이디어를 짧은 정의와 움직이는 예시로 정리했다. 버튼을 눌러 상태가 어떻게 바뀌는지 직접 확인해봐.</p>
+    <nav class="type-nav" aria-label="알고리즘 유형">
+      <a href="#sorting">정렬</a><a href="#binary-search">이분 탐색</a><a href="#stack-queue">스택·큐</a><a href="#graph">BFS·DFS</a><a href="#greedy">그리디</a><a href="#dp">DP</a><a href="#prefix">접두어</a><a href="#hash">해시</a>
+    </nav>
+  </section>
+
+  <section class="panel type-section" id="sorting">
+    <h2>1. 정렬 (Sorting)</h2><p>데이터의 순서를 바꿔, 탐색이나 비교가 쉬운 상태로 만드는 방법.</p>
+    <div class="definition"><div><h3>인접한 값을 비교해 큰 값을 뒤로 보내기</h3><ul><li>정렬 후에는 가까운 값이나 단어가 이웃하게 된다.</li><li>정렬 기준을 정하고, 비교·교환을 반복한다.</li><li>아래는 버블 정렬 한 번의 비교 과정을 단순화한 예시야.</li></ul><p class="formula">이웃 비교 → 필요하면 교환 → 다음 칸</p></div>
+      <div class="demo"><p class="demo-title">버블 정렬 한 단계씩 보기</p><div class="vizrow" id="sortViz" aria-live="polite"></div><div class="controls"><button class="btn" id="sortNext">다음 비교</button><button class="btn secondary" id="sortReset">처음으로</button></div><p class="status" id="sortStatus"></p></div>
+    </div>
+  </section>
+
+  <section class="panel type-section" id="binary-search">
+    <h2>2. 이분 탐색 (Binary Search)</h2><p>정렬된 범위에서 가운데를 확인하고, 절반씩 버려 탐색 범위를 줄이는 방법.</p>
+    <div class="definition"><div><h3>무엇이 정렬돼 있어야 해?</h3><ul><li>이분 탐색은 데이터가 정렬되어 있을 때 사용한다.</li><li><code>left</code>, <code>right</code>가 현재 후보 범위의 양 끝이다.</li><li><code>mid</code>를 확인한 뒤 target이 있을 수 없는 반쪽을 버린다.</li></ul><p class="formula">매 단계 후보 범위가 절반으로 감소 → O(log N)</p></div>
+      <div class="demo"><p class="demo-title">target = 13 찾기</p><div class="vizrow" id="bsViz" aria-live="polite"></div><div class="controls"><button class="btn" id="bsNext">한 단계 진행</button><button class="btn secondary" id="bsReset">초기화</button></div><p class="status" id="bsStatus"></p></div>
+    </div>
+  </section>
+
+  <section class="panel type-section" id="stack-queue">
+    <h2>3. 스택과 큐 (Stack &amp; Queue)</h2><p>둘 다 데이터를 차례로 보관하지만, 꺼내는 순서가 다르다.</p>
+    <div class="definition"><div><h3>스택은 접시 더미, 큐는 줄서기</h3><ul><li><b>Stack · LIFO:</b> 마지막에 넣은 데이터가 먼저 나온다. 함수 호출, 괄호 검사 등에 사용.</li><li><b>Queue · FIFO:</b> 먼저 넣은 데이터가 먼저 나온다. BFS, 작업 대기열 등에 사용.</li><li>아래 버튼으로 push/pop과 enqueue/dequeue를 시험해봐.</li></ul><p class="formula">Stack: push ↔ pop　|　Queue: offer ↔ poll</p></div>
+      <div class="demo"><p class="demo-title">자료구조 조작 실험</p><div class="definition"><div><b>Stack · top →</b><div class="sequence" id="stackViz"></div><div class="controls"><button class="btn" id="pushBtn">push 값</button><button class="btn secondary" id="popBtn">pop</button></div></div><div><b>Queue · front →</b><div class="sequence" id="queueViz"></div><div class="controls"><button class="btn" id="enqueueBtn">enqueue 값</button><button class="btn secondary" id="dequeueBtn">dequeue</button></div></div></div><p class="status" id="sqStatus" aria-live="polite"></p></div>
+    </div>
+  </section>
+
+  <section class="panel type-section" id="graph">
+    <h2>4. 그래프 탐색: BFS와 DFS</h2><p>노드와 간선으로 연결된 구조를 방문하는 방법. 같은 그래프도 방문 순서가 달라진다.</p>
+    <div class="definition"><div><h3>넓게 먼저 vs 깊게 먼저</h3><ul><li><b>BFS:</b> 시작점에서 가까운 노드부터. 큐를 써서 최단 거리(간선 비용이 같을 때)를 찾을 수 있다.</li><li><b>DFS:</b> 한 갈래를 따라 가능한 깊이 간 뒤 돌아온다. 스택이나 재귀로 구현한다.</li><li>아래 예시 그래프는 A에서 시작하고 이웃을 알파벳 순으로 방문한다.</li></ul><p class="formula">BFS = Queue　|　DFS = Stack / Recursion</p></div>
+      <div class="demo"><p class="demo-title">같은 그래프에서 방문 순서 비교</p><div class="controls"><label>방식 <select id="graphMode"><option value="bfs">BFS · 큐</option><option value="dfs">DFS · 스택</option></select></label><button class="btn" id="graphNext">다음 방문</button><button class="btn secondary" id="graphReset">초기화</button></div><svg class="graph-svg" id="graphViz" viewBox="0 0 400 190" role="img" aria-label="A에서 시작하는 그래프"></svg><p class="status" id="graphStatus"></p></div>
+    </div>
+  </section>
+
+  <section class="panel type-section" id="greedy">
+    <h2>5. 그리디 (Greedy)</h2><p>매 순간 지금 가장 좋아 보이는 선택을 하는 방법. 단, 그 선택이 전체 최적해를 만든다는 근거가 필요하다.</p>
+    <div class="definition"><div><h3>당장 가장 큰 동전을 선택해도 될까?</h3><ul><li>동전이 <code>[1, 3, 4]</code>이고 금액이 6일 때, 큰 동전부터 고르면 4+1+1.</li><li>하지만 3+3이 동전 두 개로 더 적다.</li><li>그리디가 항상 맞는 것은 아니다. 문제의 구조가 그리디 선택을 보장하는지 확인해야 한다.</li></ul><p class="formula">현재의 최선 선택 ≠ 항상 전체의 최선</p></div>
+      <div class="demo"><p class="demo-title">그리디와 최적해 비교 · 동전 [1, 3, 4]</p><label>금액 <input id="coinAmount" type="number" min="1" max="30" value="6"></label><div class="controls"><button class="btn" id="coinRun">계산</button></div><p class="status" id="coinGreedy"></p><p class="status" id="coinDp"></p><p class="note">이 예시에서 DP는 가능한 모든 마지막 동전을 고려해 최소 개수를 구한다.</p></div>
+    </div>
+  </section>
+
+  <section class="panel type-section" id="dp">
+    <h2>6. 동적 계획법 (Dynamic Programming)</h2><p>겹치는 작은 문제의 답을 저장해, 같은 계산을 반복하지 않고 큰 문제의 답을 만드는 방법.</p>
+    <div class="definition"><div><h3>작은 답을 모아 다음 답을 만든다</h3><ul><li>상태: 무엇의 답을 저장할까? 예: <code>dp[i] = i번째 피보나치 수</code>.</li><li>점화식: 이전 상태로 현재 상태를 어떻게 만들까?</li><li>초기값과 계산 순서를 정한 뒤, 표를 채운다.</li></ul><p class="formula">dp[i] = dp[i - 1] + dp[i - 2]</p></div>
+      <div class="demo"><p class="demo-title">피보나치 표 채우기</p><div class="table-scroll" id="fibViz"></div><div class="controls"><button class="btn" id="fibNext">다음 칸 채우기</button><button class="btn secondary" id="fibReset">초기화</button></div><p class="status" id="fibStatus"></p></div>
+    </div>
+  </section>
+
+  <section class="panel type-section" id="prefix">
+    <h2>7. 문자열 접두어 (Prefix)</h2><p>여러 문자열의 앞부분을 비교해 검색, 자동완성, 전화번호 접두어 판별 등에 활용하는 패턴.</p>
+    <div class="definition"><div><h3>정렬된 단어의 이웃끼리 비교하기</h3><ul><li>공통 접두어 길이: 두 단어의 앞에서부터 연속해서 같은 글자 수.</li><li>정렬하면 가장 비슷한 단어가 이웃하므로, 앞·뒤 단어와의 공통 접두어를 확인한다.</li><li>자동완성에서 필요한 입력 길이는 주변 단어와의 최대 공통 길이보다 1 크다(단, 단어 길이를 넘지 않음).</li></ul><p class="formula">입력 길이 = min(단어 길이, max(앞·뒤 공통 접두어) + 1)</p></div>
+      <div class="demo"><p class="demo-title">오늘의 학습: 자동완성 접두어 시각화</p><div class="sequence"><span class="token">gone</span><span>↔</span><span class="token">good</span><span>→</span><span class="token">"go" 공통 · 2글자</span></div><p class="status">gone을 구별하려면 공통인 "go" 다음 글자까지 입력해야 해. 단어마다 앞·뒤 이웃을 확인하는 이유도 직접 볼 수 있어.</p><a class="btn" href="problems/17685.html">자동완성 페이지에서 단계별로 보기 →</a></div>
+    </div>
+  </section>
+
+  <section class="panel type-section" id="hash">
+    <h2>8. 해시 (HashMap / HashSet)</h2><p>값을 키로 빠르게 찾고 싶을 때 쓰는 자료구조. 중복 확인, 빈도 계산, 값의 짝 찾기에 유용하다.</p>
+    <div class="definition"><div><h3>기억해두고 즉시 조회하기</h3><ul><li>HashSet: 어떤 값이 이미 나왔는지 확인.</li><li>HashMap: 값과 함께 인덱스나 빈도 등 추가 정보를 저장.</li><li>평균적으로 삽입·조회가 O(1)이지만, 공간을 더 사용한다.</li></ul><p class="formula">저장 → 키로 조회 → 필요한 정보 사용</p></div><div class="demo"><p class="demo-title">실습: Two Sum</p><p class="status">현재 숫자의 짝 <code>target - current</code>가 이미 저장됐는지 확인한다.</p><a class="btn" href="problems/two-sum.html">HashMap 손추적 시뮬레이터 →</a></div></div>
+  </section>
+  <section class="panel callout"><h2>유형을 고르는 빠른 질문</h2><div class="table-scroll"><table><thead><tr><th>문제에서 보이는 특징</th><th>먼저 떠올릴 유형</th></tr></thead><tbody><tr><td>순서·가까운 값·접두어 비교가 필요</td><td>정렬</td></tr><tr><td>정렬된 범위에서 후보를 빠르게 좁힐 수 있음</td><td>이분 탐색</td></tr><tr><td>먼저 들어온 순서 / 마지막에 들어온 순서가 중요</td><td>큐 / 스택</td></tr><tr><td>연결된 모든 지점 방문, 최소 간선 거리</td><td>DFS / BFS</td></tr><tr><td>작은 문제 답이 반복해서 필요</td><td>동적 계획법</td></tr><tr><td>현재 최선 선택이 항상 최적이라는 근거가 있음</td><td>그리디</td></tr><tr><td>이전에 본 값·횟수를 빠르게 조회</td><td>해시</td></tr></tbody></table></div></section>
+  <footer class="footer">더 많은 문제 풀이와 시각화는 <a href="index.html">알고리즘 노트 홈</a>에서 확인할 수 있어.</footer>
+</main>
+<script>
+const sortData=[5,1,4,2,8];let sortI=0,sortJ=0,sortDone=false;function drawSort(message='다음 두 값을 비교해봐.'){const a=sortData;document.getElementById('sortViz').innerHTML=a.map((v,i)=>`<span class="cell ${i===sortJ||i===sortJ+1?'active':''} ${sortDone||i>=a.length-sortI?'done':''}" style="height:${42+v*7}px">${v}</span>`).join('');document.getElementById('sortStatus').textContent=message}document.getElementById('sortNext').onclick=()=>{if(sortDone){draw('정렬 완료!');return}if(sortData[sortJ]>sortData[sortJ+1]){[sortData[sortJ],sortData[sortJ+1]]=[sortData[sortJ+1],sortData[sortJ]]}sortJ++;if(sortJ>=sortData.length-1-sortI){sortI++;sortJ=0;if(sortI>=sortData.length-1)sortDone=true}draw(sortDone?'정렬 완료!':'비교·교환 후 다음 위치로 이동했어.')} ;document.getElementById('sortReset').onclick=()=>{sortData.splice(0,sortData.length,5,1,4,2,8);sortI=0;sortJ=0;sortDone=false;draw()};drawSort();
+const bsData=[2,4,7,9,13,18,21],bsTarget=13;let bsLeft=0,bsRight=bsData.length-1,bsFound=false;function drawBs(msg='left와 right 사이에서 가운데를 확인해봐.'){const mid=Math.floor((bsLeft+bsRight)/2);document.getElementById('bsViz').innerHTML=bsData.map((v,i)=>`<span class="cell ${!bsFound&&i>=bsLeft&&i<=bsRight?'active':'dim'} ${bsFound&&v===bsTarget?'done':''}">${v}<small>${i===bsLeft?'L ':''}${i===mid?'M ':''}${i===bsRight?'R':''}</small></span>`).join('');document.getElementById('bsStatus').textContent=msg}document.getElementById('bsNext').onclick=()=>{if(bsFound||bsLeft>bsRight){draw('탐색이 끝났어.');return}const m=Math.floor((bsLeft+bsRight)/2),v=bsData[m];if(v===bsTarget){bsFound=true;draw(`mid=${v}가 target과 같아! 인덱스 ${m}에서 찾았어.`)}else if(v<bsTarget){bsLeft=m+1;draw(`${v} < ${bsTarget} 이므로 왼쪽 절반을 버려. left = mid + 1.`)}else{bsRight=m-1;draw(`${v} > ${bsTarget} 이므로 오른쪽 절반을 버려. right = mid - 1.`)}};document.getElementById('bsReset').onclick=()=>{bsLeft=0;bsRight=bsData.length-1;bsFound=false;drawBs()};drawBs();
+let stackItems=['A','B'],queueItems=['A','B'],seq=1;function drawSQ(msg='스택은 오른쪽 끝이 top, 큐는 왼쪽이 front야.'){document.getElementById('stackViz').innerHTML=stackItems.length?stackItems.map((x,i)=>`<span class="token ${i===stackItems.length-1?'front':''}">${x}</span>`).join(''):'(비어 있음)';document.getElementById('queueViz').innerHTML=queueItems.length?queueItems.map((x,i)=>`<span class="token ${i===0?'front':''}">${x}</span>`).join(''):'(비어 있음)';document.getElementById('sqStatus').textContent=msg}document.getElementById('pushBtn').onclick=()=>{const x=String.fromCharCode(64+(seq%26||26));seq++;stackItems.push(x);drawSQ(`push(${x}): ${x}를 top에 넣었어.`)};document.getElementById('popBtn').onclick=()=>drawSQ(stackItems.length?`pop(): ${stackItems.pop()}을 꺼냈어.`:'스택이 비어 있어 꺼낼 수 없어.');document.getElementById('enqueueBtn').onclick=()=>{const x=String.fromCharCode(64+(seq%26||26));seq++;queueItems.push(x);drawSQ(`enqueue(${x}): ${x}를 줄의 뒤에 넣었어.`)};document.getElementById('dequeueBtn').onclick=()=>drawSQ(queueItems.length?`dequeue(): 맨 앞 ${queueItems.shift()}을 꺼냈어.`:'큐가 비어 있어 꺼낼 수 없어.');drawSQ();
+const graph={A:['B','C'],B:['D','E'],C:['F'],D:[],E:['F'],F:[]};let graphMode='bfs',frontier=['A'],visited=[],graphCurrent=null;function resetGraph(){frontier=['A'];visited=[];graphCurrent=null;drawGraph('A부터 시작해.')}function drawGraph(msg='시작 노드는 A야.'){const pos={A:[45,95],B:[145,45],C:[145,145],D:[255,25],E:[255,75],F:[355,145]};const edges=Object.entries(graph).flatMap(([a,ns])=>ns.map(b=>[a,b]));const svg=document.getElementById('graphViz');svg.innerHTML=edges.map(([a,b])=>`<line class="graph-edge" x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}"/>`).join('')+Object.keys(graph).map(n=>`<g><circle class="graph-node ${visited.includes(n)?'visited':''} ${n===graphCurrent?'current':''}" cx="${pos[n][0]}" cy="${pos[n][1]}" r="20"/><text class="graph-label" x="${pos[n][0]}" y="${pos[n][1]}">${n}</text></g>`).join('');document.getElementById('graphStatus').textContent=`${msg} 대기 ${graphMode==='bfs'?'큐':'스택'}: [${frontier.join(', ')}] · 방문: [${visited.join(', ')}]`}document.getElementById('graphMode').onchange=e=>{graphMode=e.target.value;resetGraph()};document.getElementById('graphNext').onclick=()=>{while(frontier.length&&visited.includes(graphMode==='bfs'?frontier[0]:frontier[frontier.length-1]))graphMode==='bfs'?frontier.shift():frontier.pop();if(!frontier.length){drawGraph('모든 노드를 방문했어.');return}graphCurrent=graphMode==='bfs'?frontier.shift():frontier.pop();visited.push(graphCurrent);const ns=graph[graphCurrent]||[];if(graphMode==='bfs'){for(const n of ns)if(!visited.includes(n)&&!frontier.includes(n))frontier.push(n)}else{for(const n of [...ns].reverse())if(!visited.includes(n)&&!frontier.includes(n))frontier.push(n)}drawGraph(`${graphCurrent} 방문. 이웃을 대기 목록에 넣었어.`)};document.getElementById('graphReset').onclick=resetGraph;resetGraph();
+function solveCoins(amount){const coins=[1,3,4];let remain=amount,g=[],idx=coins.length-1;while(remain>0&&idx>=0){if(coins[idx]<=remain){g.push(coins[idx]);remain-=coins[idx]}else idx--}const dp=Array(amount+1).fill(Infinity),prev=Array(amount+1).fill(0);dp[0]=0;for(let x=1;x<=amount;x++)for(const c of coins)if(c<=x&&dp[x-c]+1<dp[x]){dp[x]=dp[x-c]+1;prev[x]=c}let chosen=[],x=amount;while(x>0&&prev[x]){chosen.push(prev[x]);x-=prev[x]}return {g,dp:dp[amount],chosen}}function renderCoins(){const input=document.getElementById('coinAmount'),amount=Math.max(1,Math.min(30,Number(input.value)||1));input.value=amount;const r=solveCoins(amount);document.getElementById('coinGreedy').innerHTML=`<strong>그리디:</strong> ${r.g.join(' + ')} → ${r.g.length}개 동전`;document.getElementById('coinDp').innerHTML=`<strong>DP 최적해:</strong> ${r.chosen.join(' + ')} → ${r.dp}개 동전`}document.getElementById('coinRun').onclick=renderCoins;renderCoins();
+let fib=[0,1],fibNext=2;function drawFib(msg='dp[0]과 dp[1]은 초기값이야.'){const vals=Array.from({length:11},(_,i)=>i<fib.length?`<td class="filled">${fib[i]}</td>`:'<td>·</td>').join('');document.getElementById('fibViz').innerHTML=`<table class="dp-table"><tr><th>i</th>${Array.from({length:11},(_,i)=>`<th>${i}</th>`).join('')}</tr><tr><th>dp[i]</th>${vals}</tr></table>`;document.getElementById('fibStatus').textContent=msg}document.getElementById('fibNext').onclick=()=>{if(fibNext>10){drawFib('dp[0]부터 dp[10]까지 모두 채웠어.');return}fib[fibNext]=fib[fibNext-1]+fib[fibNext-2];drawFib(`dp[${fibNext}] = dp[${fibNext-1}] + dp[${fibNext-2}] = ${fib[fibNext]}`);fibNext++};document.getElementById('fibReset').onclick=()=>{fib=[0,1];fibNext=2;drawFib()};drawFib();
+</script>
+</body>
+</html>

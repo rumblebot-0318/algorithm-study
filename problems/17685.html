@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>17685 자동완성 — 접두어 시각화</title><link rel="stylesheet" href="../assets/style.css">
+<style>
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:20px}.word-list{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.word{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#101a38;cursor:pointer;color:var(--text);font:inherit}.word.selected{border-color:var(--accent);background:#18344b}.compare{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:9px 0}.char{display:inline-grid;place-items:center;min-width:29px;height:36px;padding:0 5px;border:1px solid var(--line);border-radius:7px;background:#172247;font-family:monospace;font-weight:800}.char.match{background:#104237;border-color:var(--good)}.char.mismatch{background:#4a1f30;border-color:var(--bad)}.char.extra{opacity:.42}.metric{font-size:1.1rem;font-weight:800;color:var(--accent)}pre{white-space:pre;overflow:auto}@media(max-width:650px){.wrap{padding:18px 13px 48px}}
+</style></head>
+<body><main class="wrap">
+<div class="nav"><a href="../index.html">← 홈</a><a href="../algorithms.html">알고리즘 유형 지도</a><a href="https://school.programmers.co.kr/learn/courses/30/lessons/17685">프로그래머스 문제</a></div>
+<section class="hero"><div class="eyebrow">Programmers 17685 · 문자열 · 정렬</div><h1>자동완성: 공통 접두어를 세어보자</h1><p>접두어는 단어의 맨 앞에서부터 연속해서 같은 부분이야. 각 단어를 구별하는 데 필요한 입력 글자 수를 주변 단어와 비교해 계산한다.</p></section>
+<section class="split">
+<article class="panel"><h2>1. 단어 선택</h2><p>단어를 누르면 정렬된 목록에서 앞·뒤 단어와 비교해볼 수 있어.</p><div id="wordList" class="word-list"></div><div class="note">예시 단어: <code>go, gone, good, guild</code> — 정렬한 뒤 이웃 단어끼리 비교한다.</div></article>
+<article class="panel"><h2>2. 앞·뒤 단어와 공통 접두어 비교</h2><p id="selectedName" class="metric"></p><div id="prevCompare"></div><div id="nextCompare"></div><p id="needed" class="result"></p></article>
+</section>
+<section class="panel"><h2>왜 앞 단어와 뒤 단어를 둘 다 볼까?</h2><p>정렬된 목록에서 어떤 단어와 가장 많이 겹치는 단어는 바로 앞이나 바로 뒤에 있어. 둘 중 더 길게 겹치는 쪽이 현재 단어를 구별하기 어렵게 하므로, 그 길이를 기준으로 입력 글자 수를 정해.</p><div class="steps"><span class="step">앞 단어와 LCP</span><span class="step">뒤 단어와 LCP</span><span class="step">큰 값 선택</span><span class="step">+ 1글자</span><span class="step">단어 길이로 제한</span></div><p class="formula"><code>needed = min(word.length, max(prevLcp, nextLcp) + 1)</code></p><p class="note"><b>LCP</b>는 Longest Common Prefix의 줄임말로, 두 단어가 앞에서부터 공통으로 갖는 글자 수를 뜻해. 예: <code>gone</code>과 <code>good</code>은 <code>go</code>까지 같으므로 LCP는 2.</p></section>
+<section class="split"><article class="panel"><h2>공통 접두어 길이 세기</h2><pre><code>int commonPrefixLength(String a, String b) {
+    int count = 0;
+
+    while (count &lt; a.length()
+            &amp;&amp; count &lt; b.length()
+            &amp;&amp; a.charAt(count) == b.charAt(count)) {
+        count++;
+    }
+    return count;
+}</code></pre><ul><li><code>count</code>는 다음에 비교할 문자 위치이자, 지금까지 같은 글자 수야.</li><li>두 단어 중 하나가 끝나면 비교를 멈춰야 하므로 두 길이를 모두 확인해.</li><li>문자가 처음 달라져도 바로 멈춘다.</li></ul></article>
+<article class="panel"><h2>알고리즘 흐름</h2><ol><li>단어를 사전순으로 정렬한다.</li><li>각 단어의 이전·다음 단어와 공통 접두어 길이를 센다. 없는 이웃은 0으로 취급한다.</li><li>두 길이 중 큰 값에 1을 더하고, 단어 길이를 넘지 않게 제한한다.</li><li>각 단어에 필요한 글자 수를 모두 더한다.</li></ol><p class="note">주의: 이웃 단어 쌍마다 더하는 게 아니야. 매 단어마다 필요한 입력 글자 수를 한 번씩 계산해야 해.</p></article></section>
+<section class="panel"><h2>복잡도</h2><table><thead><tr><th>단계</th><th>시간</th><th>설명</th></tr></thead><tbody><tr><td>정렬</td><td>O(N log N · L)</td><td>문자열 비교 비용까지 포함한 상한</td></tr><tr><td>이웃 접두어 비교</td><td>O(N · L)</td><td>단어마다 최대 두 이웃과 비교</td></tr><tr><td>공간</td><td>정렬 구현에 따라 다름</td><td>문자열을 새로 만들지 않고 문자만 비교</td></tr></tbody></table></section>
+</main>
+<script>
+const words=['go','gone','good','guild'].sort();let selected=0;const list=document.getElementById('wordList');function lcp(a,b){let n=0;while(n<a.length&&n<b.length&&a[n]===b[n])n++;return n}function showCompare(label,other,word){const box=document.createElement('div');box.className='compare';const title=document.createElement('strong');title.textContent=label+': ';box.append(title);if(other===null){const empty=document.createElement('span');empty.textContent='이웃 없음 (공통 길이 0)';box.append(empty);return box}const len=Math.min(word.length,other.length),same=lcp(word,other);for(let i=0;i<Math.max(word.length,other.length);i++){const c=document.createElement('span');c.className='char '+(i<same?'match':i<len?'mismatch':'extra');c.textContent=`${word[i]??'·'} / ${other[i]??'·'}`;box.append(c);if(i===same&&same<len){const mark=document.createElement('small');mark.textContent=' ← 여기서 다름';box.append(mark);break}}const count=document.createElement('span');count.textContent=`LCP = ${same}`;box.append(count);return box}function render(){list.innerHTML='';words.forEach((w,i)=>{const b=document.createElement('button');b.className='word'+(i===selected?' selected':'');b.textContent=w;b.setAttribute('aria-pressed',String(i===selected));b.onclick=()=>{selected=i;render()};list.append(b)});const w=words[selected],prev=selected>0?words[selected-1]:null,next=selected<words.length-1?words[selected+1]:null;document.getElementById('selectedName').textContent=`선택한 단어: ${w}`;const p=document.getElementById('prevCompare'),n=document.getElementById('nextCompare');p.replaceChildren(showCompare('앞 단어',prev,w));n.replaceChildren(showCompare('뒤 단어',next,w));const a=prev===null?0:lcp(w,prev),b=next===null?0:lcp(w,next),need=Math.min(w.length,Math.max(a,b)+1);document.getElementById('needed').innerHTML=`필요한 입력 글자 수: <strong>${need}</strong>개 <span class="tag">앞 ${a}</span><span class="tag">뒤 ${b}</span><span class="tag">max + 1</span>`}render();
+</script></body></html>
